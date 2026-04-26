@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قمة التسويق | حلول تسويق رقمي متكاملة</title>
+  <meta name="description" content="شركة تسويق رقمي احترافية: إدارة حملات إعلانية، صناعة محتوى، SEO، تصميم مواقع، وتحليلات نمو." />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --bg-soft:#121935;
+      --card:#161f44;
+      --text:#e9eeff;
+      --muted:#a8b5e3;
+      --brand:#5b8cff;
+      --brand-2:#22d3ee;
+      --accent:#22c55e;
+      --danger:#ef4444;
+      --warning:#f59e0b;
+      --radius:18px;
+      --shadow:0 20px 60px rgba(0,0,0,.35);
+      --container:1200px;
+      --transition:.35s ease;
+    }
+
+    body.light{
+      --bg:#f7f9ff;
+      --bg-soft:#edf2ff;
+      --card:#ffffff;
+      --text:#0f1a3a;
+      --muted:#5d6b94;
+      --brand:#2e62ff;
+      --brand-2:#0891b2;
+      --accent:#16a34a;
+      --danger:#dc2626;
+      --warning:#d97706;
+      --shadow:0 20px 50px rgba(44,62,120,.15);
+    }
+
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    html{scroll-behavior:smooth;}
+
+    body{
+      font-family:'Cairo',sans-serif;
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(91,140,255,.28), transparent 65%),
+        radial-gradient(900px 500px at -10% 10%, rgba(34,211,238,.2), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.8;
+      transition:background var(--transition), color var(--transition);
+    }
+
+    a{color:inherit;text-decoration:none;}
+    img{max-width:100%;display:block;}
+
+    .container{width:min(92%, var(--container));margin-inline:auto;}
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:.55rem;
+      border:none;
+      cursor:pointer;
+      border-radius:14px;
+      padding:.9rem 1.35rem;
+      font-weight:700;
+      transition:transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition);
+    }
+
+    .btn:active{transform:translateY(2px) scale(.99);}
+
+    .btn-primary{
+      background:linear-gradient(135deg, var(--brand), var(--brand-2));
+      color:#fff;
+      box-shadow:0 10px 30px rgba(91,140,255,.35);
+    }
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 40px rgba(91,140,255,.42);}
+
+    .btn-outline{
+      border:1px solid color-mix(in oklab, var(--brand) 55%, white 10%);
+      color:var(--text);
+      background:transparent;
+    }
+    .btn-outline:hover{background:color-mix(in oklab, var(--brand) 16%, transparent);transform:translateY(-2px);}
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:.4rem;
+      padding:.3rem .75rem;
+      border-radius:99px;
+      border:1px solid color-mix(in oklab, var(--brand) 45%, transparent);
+      background:color-mix(in oklab, var(--brand) 14%, transparent);
+      color:#dce7ff;
+      font-size:.9rem;
+      font-weight:700;
+    }
+
+    body.light .pill{color:#1f3a8a;}
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(10px);
+      background:color-mix(in oklab, var(--bg) 86%, transparent);
+      border-bottom:1px solid color-mix(in oklab, var(--text) 10%, transparent);
+    }
+
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between;min-height:78px;gap:1rem;}
+    .brand{display:flex;align-items:center;gap:.8rem;font-weight:900;font-size:1.15rem;}
+
+    .logo{
+      width:42px;
+      aspect-ratio:1/1;
+      border-radius:12px;
+      background:conic-gradient(from 90deg, var(--brand), var(--brand-2), var(--accent), var(--brand));
+      box-shadow:0 12px 30px rgba(34,211,238,.25);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .logo::after{content:"";position:absolute;inset:6px;border-radius:8px;background:var(--bg);}
+
+    .menu{display:flex;align-items:center;gap:1.25rem;font-weight:700;color:var(--muted);}
+    .menu a{transition:color var(--transition);position:relative;}
+    .menu a::after{content:"";position:absolute;right:0;bottom:-6px;width:0;height:2px;background:linear-gradient(90deg, var(--brand), var(--brand-2));transition:width var(--transition);border-radius:999px;}
+    .menu a:hover{color:var(--text);}
+    .menu a:hover::after{width:100%;}
+
+    .actions{display:flex;align-items:center;gap:.7rem;}
+    .icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid color-mix(in oklab, var(--text) 12%, transparent);background:color-mix(in oklab, var(--card) 80%, transparent);color:var(--text);cursor:pointer;display:grid;place-items:center;transition:all var(--transition);}
+    .icon-btn:hover{transform:translateY(-2px);border-color:color-mix(in oklab, var(--brand) 50%, transparent);}
+    .mobile-toggle{display:none;}
+
+    .hero{padding:4.8rem 0 2.7rem;}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;}
+    .hero h1{font-size:clamp(2rem, 4.5vw, 3.4rem);line-height:1.2;margin:.9rem 0 1rem;font-weight:900;letter-spacing:-.02em;}
+    .hero h1 span{background:linear-gradient(90deg, var(--brand), var(--brand-2), var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;}
+    .hero p{color:var(--muted);font-size:1.05rem;max-width:65ch;}
+    .hero-cta{margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:.8rem;}
+    .mini-stats{margin-top:1.35rem;display:flex;flex-wrap:wrap;gap:1.2rem;color:var(--muted);font-size:.95rem;}
+    .mini-stats b{color:var(--text);font-size:1.1rem;margin-inline-end:.25rem;}
+
+    .hero-visual{position:relative;}
+    .panel{background:linear-gradient(180deg, color-mix(in oklab, var(--card) 90%, white 2%), color-mix(in oklab, var(--card) 95%, black 2%));border:1px solid color-mix(in oklab, var(--text) 12%, transparent);box-shadow:var(--shadow);border-radius:var(--radius);overflow:hidden;}
+    .dash-head{padding:1rem;border-bottom:1px solid color-mix(in oklab, var(--text) 10%, transparent);display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-weight:700;}
+    .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-left:.35rem;}
+    .dot.red{background:#f87171;}
+    .dot.yellow{background:#fbbf24;}
+    .dot.green{background:#4ade80;}
+    .dash-body{padding:1rem;display:grid;gap:1rem;}
+    .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;}
+    .kpi .item{background:color-mix(in oklab, var(--bg) 50%, var(--card));border:1px solid color-mix(in oklab, var(--text) 12%, transparent);padding:.8rem;border-radius:14px;}
+    .kpi .item small{color:var(--muted);display:block;font-size:.8rem;}
+    .kpi .item strong{font-size:1.15rem;line-height:1.2;}
+    .chart{height:180px;border-radius:14px;border:1px dashed color-mix(in oklab, var(--text) 20%, transparent);background:linear-gradient(180deg, rgba(91,140,255,.2), rgba(91,140,255,0) 65%),repeating-linear-gradient(90deg, transparent 0 33px, rgba(255,255,255,.05) 33px 34px);position:relative;overflow:hidden;}
+    .line{position:absolute;inset:0;background:radial-gradient(circle at 8% 70%, rgba(34,211,238,.9) 0 3px, transparent 4px),radial-gradient(circle at 19% 60%, rgba(34,211,238,.9) 0 3px, transparent 4px),radial-gradient(circle at 31% 66%, rgba(34,211,238,.9) 0 3px, transparent 4px),radial-gradient(circle at 44% 48%, rgba(34,211,238,.9) 0 3px, transparent 4px),radial-gradient(circle at 58% 53%, rgba(34,211,238,.9) 0 3px, transparent 4px),radial-gradient(circle at 72% 36%, rgba(34,211,238,.9) 0 3px, transparent 4px),radial-gradient(circle at 84% 26%, rgba(34,211,238,.9) 0 3px, transparent 4px);mask:linear-gradient(to left, transparent 0%, #000 8%, #000 92%, transparent 100%);}
+    .line::before{content:"";position:absolute;right:7%;top:26%;width:80%;height:2px;background:linear-gradient(90deg, transparent, var(--brand-2), transparent);transform:rotate(-14deg);transform-origin:right center;filter:drop-shadow(0 0 10px rgba(34,211,238,.55));}
+
+    section{padding:4rem 0;}
+    .sec-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.4rem;flex-wrap:wrap;}
+    .sec-head h2{font-size:clamp(1.4rem, 3vw, 2.2rem);line-height:1.25;}
+    .sec-head p{color:var(--muted);max-width:70ch;}
+
+    .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+    .card{background:var(--card);border:1px solid color-mix(in oklab, var(--text) 10%, transparent);border-radius:16px;padding:1rem;box-shadow:var(--shadow);transition:transform var(--transition), border-color var(--transition), background var(--transition);}
+    .card:hover{transform:translateY(-6px);border-color:color-mix(in oklab, var(--brand) 48%, transparent);}
+    .icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:color-mix(in oklab, var(--brand) 20%, transparent);margin-bottom:.8rem;font-size:1.2rem;}
+    .card h3{font-size:1.05rem;margin-bottom:.35rem;}
+    .card p{color:var(--muted);font-size:.95rem;}
+
+    .features{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:1.2rem;}
+    .feature{background:color-mix(in oklab, var(--card) 90%, var(--bg));border:1px solid color-mix(in oklab, var(--text) 11%, transparent);border-radius:14px;padding:.9rem 1rem;}
+    .feature h4{font-size:1rem;margin-bottom:.3rem;}
+    .feature p{color:var(--muted);font-size:.93rem;}
+
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.3rem;}
+    .stat{background:linear-gradient(180deg, color-mix(in oklab, var(--card) 93%, white 2%), color-mix(in oklab, var(--card) 96%, black 1%));border:1px solid color-mix(in oklab, var(--text) 11%, transparent);border-radius:16px;padding:1rem;text-align:center;}
+    .stat strong{display:block;font-size:1.9rem;line-height:1.1;margin-bottom:.25rem;font-weight:900;background:linear-gradient(90deg, var(--brand), var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent;}
+    .stat span{color:var(--muted);font-weight:700;font-size:.94rem;}
+
+    .portfolio-controls{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem;}
+    .tag{border:1px solid color-mix(in oklab, var(--text) 14%, transparent);background:color-mix(in oklab, var(--card) 85%, transparent);color:var(--text);border-radius:999px;padding:.45rem .9rem;font-weight:700;cursor:pointer;transition:all var(--transition);}
+    .tag.active,.tag:hover{border-color:color-mix(in oklab, var(--brand) 55%, transparent);background:color-mix(in oklab, var(--brand) 18%, transparent);}
+
+    .portfolio{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+    .work{position:relative;overflow:hidden;border-radius:16px;border:1px solid color-mix(in oklab, var(--text) 10%, transparent);background:var(--card);min-height:230px;}
+    .work .thumb{height:100%;background:linear-gradient(130deg, rgba(91,140,255,.3), rgba(34,211,238,.25)),radial-gradient(500px 140px at 0% 0%, rgba(255,255,255,.18), transparent 60%),var(--bg-soft);transition:transform .55s ease;display:grid;place-items:end start;padding:1rem;}
+    .work:hover .thumb{transform:scale(1.05);}
+    .work .meta{position:absolute;inset:auto 0 0 0;background:linear-gradient(180deg, transparent, rgba(0,0,0,.72));color:#fff;padding:1rem;}
+    .work small{opacity:.85;}
+
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+    .price-card{background:var(--card);border:1px solid color-mix(in oklab, var(--text) 12%, transparent);border-radius:16px;padding:1rem;position:relative;}
+    .price-card.pop{border-color:color-mix(in oklab, var(--brand) 55%, transparent);transform:scale(1.02);box-shadow:0 20px 50px rgba(91,140,255,.32);}
+    .badge{position:absolute;top:12px;left:12px;padding:.3rem .75rem;border-radius:999px;font-size:.78rem;font-weight:800;color:#fff;background:linear-gradient(90deg, var(--brand), var(--brand-2));}
+    .price{font-size:2.2rem;font-weight:900;line-height:1.1;margin:.55rem 0;}
+    .price small{font-size:.92rem;color:var(--muted);font-weight:700;}
+
+    .list{margin:1rem 0;display:grid;gap:.45rem;color:var(--muted);font-weight:700;font-size:.94rem;}
+    .list li{list-style:none;position:relative;padding-right:1.15rem;}
+    .list li::before{content:"✓";position:absolute;right:0;color:var(--accent);font-weight:900;}
+
+    .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+    .quote{background:var(--card);border:1px solid color-mix(in oklab, var(--text) 12%, transparent);border-radius:16px;padding:1rem;}
+    .quote p{color:var(--muted);margin-bottom:.7rem;min-height:110px;}
+    .person{display:flex;align-items:center;gap:.7rem;}
+    .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg, var(--brand), var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:900;}
+
+    .faq{display:grid;gap:.7rem;margin-top:1rem;}
+    .faq-item{background:var(--card);border:1px solid color-mix(in oklab, var(--text) 12%, transparent);border-radius:14px;overflow:hidden;}
+    .faq-q{width:100%;text-align:right;border:none;background:transparent;color:var(--text);font:inherit;padding:1rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:800;}
+    .faq-a{max-height:0;overflow:hidden;padding:0 1rem;color:var(--muted);transition:max-height .35s ease, padding .35s ease;}
+    .faq-item.open .faq-a{max-height:260px;padding:0 1rem 1rem;}
+
+    .contact{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+    .contact-card{background:var(--card);border:1px solid color-mix(in oklab, var(--text) 12%, transparent);border-radius:16px;padding:1rem;}
+    .contact-list{display:grid;gap:.75rem;margin-top:.7rem;}
+    .contact-list div{padding:.75rem;border-radius:12px;background:color-mix(in oklab, var(--bg) 45%, var(--card));border:1px solid color-mix(in oklab, var(--text) 10%, transparent);}
+
+    form{display:grid;gap:.75rem;margin-top:.5rem;}
+    .field{display:grid;gap:.3rem;}
+    label{font-size:.92rem;font-weight:700;color:var(--muted);}
+    input, textarea, select{width:100%;border-radius:12px;border:1px solid color-mix(in oklab, var(--text) 12%, transparent);background:color-mix(in oklab, var(--bg) 45%, var(--card));color:var(--text);padding:.85rem .9rem;font-family:inherit;transition:border-color var(--transition), box-shadow var(--transition);}
+    input:focus, textarea:focus, select:focus{outline:none;border-color:color-mix(in oklab, var(--brand) 56%, transparent);box-shadow:0 0 0 4px color-mix(in oklab, var(--brand) 23%, transparent);}
+    textarea{min-height:130px;resize:vertical;}
+
+    footer{padding:2rem 0 2.5rem;border-top:1px solid color-mix(in oklab, var(--text) 12%, transparent);margin-top:3rem;}
+    .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;color:var(--muted);font-weight:700;}
+    .social{display:flex;gap:.5rem;}
+    .social a{width:36px;height:36px;border-radius:10px;border:1px solid color-mix(in oklab, var(--text) 13%, transparent);display:grid;place-items:center;transition:all var(--transition);}
+    .social a:hover{transform:translateY(-2px);border-color:color-mix(in oklab, var(--brand) 55%, transparent);color:var(--brand-2);}
+
+    .reveal{opacity:0;transform:translateY(22px);transition:all .7s ease;}
+    .reveal.show{opacity:1;transform:none;}
+
+    .to-top{position:fixed;left:20px;bottom:20px;width:46px;height:46px;border:none;border-radius:12px;background:linear-gradient(135deg, var(--brand), var(--brand-2));color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:all var(--transition);box-shadow:0 16px 40px rgba(91,140,255,.4);z-index:999;}
+    .to-top.show{opacity:1;transform:none;pointer-events:auto;}
+
+    @media (max-width:1060px){
+      .services-grid{grid-template-columns:repeat(2,1fr);}
+      .stats{grid-template-columns:repeat(2,1fr);}
+      .portfolio{grid-template-columns:repeat(2,1fr);}
+      .pricing{grid-template-columns:1fr;}
+      .testimonials{grid-template-columns:1fr 1fr;}
+      .contact{grid-template-columns:1fr;}
+      .hero-grid{grid-template-columns:1fr;}
+    }
+
+    @media (max-width:760px){
+      .menu{position:fixed;top:78px;right:0;left:0;background:color-mix(in oklab, var(--bg) 95%, transparent);border-bottom:1px solid color-mix(in oklab, var(--text) 10%, transparent);padding:.9rem 4%;display:none;flex-direction:column;align-items:flex-start;}
+      .menu.open{display:flex;}
+      .mobile-toggle{display:grid;}
+      .services-grid,.features,.portfolio,.testimonials{grid-template-columns:1fr;}
+      .kpi{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#home" class="brand" aria-label="الرئيسية">
+        <span class="logo" aria-hidden="true"></span>
+        <span>قمة التسويق</span>
+      </a>
+
+      <nav class="menu" id="menu">
+        <a href="#services">الخدمات</a>
+        <a href="#results">النتائج</a>
+        <a href="#portfolio">الأعمال</a>
+        <a href="#pricing">الباقات</a>
+        <a href="#faq">الأسئلة</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+
+      <div class="actions">
+        <button id="themeToggle" class="icon-btn" aria-label="تبديل الوضع">☀️</button>
+        <button id="mobileToggle" class="icon-btn mobile-toggle" aria-label="فتح القائمة">☰</button>
+        <a href="#contact" class="btn btn-primary">ابدأ مشروعك</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="pill">🚀 نمو حقيقي قابل للقياس</span>
+          <h1>نحوّل الإعلانات والمحتوى إلى <span>مبيعات حقيقية</span> لعلامتك.</h1>
+          <p>
+            نحن شركة تسويق رقمي متخصصة في بناء استراتيجيات نمو متكاملة:
+            من التخطيط، للإبداع، للإعلانات المدفوعة، للتحسين المستمر.
+            هدفنا: كل ريال تستثمره يرجع بأرباح واضحة.
+          </p>
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary">احجز استشارة مجانية</a>
+            <a href="#portfolio" class="btn btn-outline">شاهد أعمالنا</a>
+          </div>
+          <div class="mini-stats">
+            <span><b>+420%</b> متوسط نمو الحملات</span>
+            <span><b>+18M</b> ميزانية إعلانية مُدارة</span>
+            <span><b>+260</b> عميل ناجح</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <article class="panel" aria-label="لوحة أداء تسويقي">
+            <div class="dash-head">
+              <div>
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <small>Dashboard / Live Performance</small>
+            </div>
+            <div class="dash-body">
+              <div class="kpi">
+                <div class="item">
+                  <small>العائد على الإنفاق</small>
+                  <strong>8.4x</strong>
+                </div>
+                <div class="item">
+                  <small>تكلفة العميل</small>
+                  <strong>$11.3</strong>
+                </div>
+                <div class="item">
+                  <small>التحويلات</small>
+                  <strong>12,830</strong>
+                </div>
+              </div>
+              <div class="chart">
+                <div class="line"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <span class="pill">خدماتنا</span>
+            <h2>كل ما تحتاجه للنمو في مكان واحد</h2>
+          </div>
+          <p>
+            فريقنا يجمع بين الاستراتيجية، الإبداع، والتحليل العميق للبيانات
+            لضمان نتائج مستمرة وليس مجرد حملات مؤقتة.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="card reveal"><div class="icon">📣</div><h3>إدارة الإعلانات المدفوعة</h3><p>Google Ads, Meta, TikTok مع تحسين يومي للعائد وخفض التكلفة.</p></article>
+          <article class="card reveal"><div class="icon">🔍</div><h3>تهيئة محركات البحث SEO</h3><p>رفع ترتيب موقعك بمحتوى قوي وسلطة تقنية وخطة كلمات استراتيجية.</p></article>
+          <article class="card reveal"><div class="icon">✍️</div><h3>صناعة المحتوى</h3><p>محتوى بيع ذكي: منشورات، فيديوهات قصيرة، نصوص إعلانية عالية التحويل.</p></article>
+          <article class="card reveal"><div class="icon">🎯</div><h3>بناء الهوية التسويقية</h3><p>تموضع العلامة، نبرة التواصل، ورسائل ترفع قيمة المنتج في ذهن العميل.</p></article>
+          <article class="card reveal"><div class="icon">🧠</div><h3>استراتيجية النمو</h3><p>خارطة طريق دقيقة من الوعي وحتى التكرار والولاء لتحقيق نمو ثابت.</p></article>
+          <article class="card reveal"><div class="icon">🛒</div><h3>تسويق المتاجر الإلكترونية</h3><p>تحسين صفحات المنتج، سلات مهجورة، عروض موسمية، وتحسين معدل الشراء.</p></article>
+          <article class="card reveal"><div class="icon">📩</div><h3>أتمتة البريد والواتساب</h3><p>رحلات عميل ذكية ترفع التحويل والاستبقاء باستخدام أتمتة دقيقة.</p></article>
+          <article class="card reveal"><div class="icon">💻</div><h3>تصميم صفحات الهبوط</h3><p>Landing Pages سريعة ومقنعة تركز على هدف واحد: تحويل الزائر لعميل.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div><span class="pill">نتائج قابلة للقياس</span><h2>أرقام نفتخر بها مع عملائنا</h2></div>
+          <p>لا نعد بوعود عامة؛ نشتغل على أرقام حقيقية مرتبطة بهدفك التجاري.</p>
+        </div>
+        <div class="stats">
+          <article class="stat reveal"><strong data-counter="260">0</strong><span>عميل تم خدمته</span></article>
+          <article class="stat reveal"><strong data-counter="18">0</strong><span>مليون دولار ميزانيات مُدارة</span></article>
+          <article class="stat reveal"><strong data-counter="12">0</strong><span>دولة تم استهدافها</span></article>
+          <article class="stat reveal"><strong data-counter="420">0</strong><span>متوسط نمو في الأداء (%)</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div><span class="pill">نماذج أعمال</span><h2>مشاريع من قطاعات متعددة</h2></div>
+          <p>فلتر الأعمال حسب القطاع لمعاينة نتائج قريبة من نشاطك.</p>
+        </div>
+
+        <div class="portfolio-controls reveal">
+          <button class="tag active" data-filter="all">الكل</button>
+          <button class="tag" data-filter="ecom">متاجر إلكترونية</button>
+          <button class="tag" data-filter="medical">طبي</button>
+          <button class="tag" data-filter="education">تعليمي</button>
+          <button class="tag" data-filter="realestate">عقاري</button>
+          <button class="tag" data-filter="saas">تقني / SaaS</button>
+        </div>
+
+        <div class="portfolio">
+          <article class="work reveal" data-cat="ecom"><div class="thumb"><div class="meta"><h3>متجر أزياء</h3><small>رفع ROAS من 1.9 إلى 5.7 خلال 90 يوم</small></div></div></article>
+          <article class="work reveal" data-cat="medical"><div class="thumb"><div class="meta"><h3>مجمع طبي</h3><small>+310% حجوزات عبر حملات البحث</small></div></div></article>
+          <article class="work reveal" data-cat="education"><div class="thumb"><div class="meta"><h3>أكاديمية أونلاين</h3><small>خفض تكلفة التسجيل بنسبة 44%</small></div></div></article>
+          <article class="work reveal" data-cat="realestate"><div class="thumb"><div class="meta"><h3>شركة تطوير عقاري</h3><small>3,200 عميل محتمل بجودة عالية</small></div></div></article>
+          <article class="work reveal" data-cat="saas"><div class="thumb"><div class="meta"><h3>منصة SaaS</h3><small>رفع معدل التحويل داخل الموقع 2.8x</small></div></div></article>
+          <article class="work reveal" data-cat="ecom"><div class="thumb"><div class="meta"><h3>متجر إلكترونيات</h3><small>نمو المبيعات الشهرية +230%</small></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div><span class="pill">الباقات</span><h2>خطط مرنة تناسب حجم مشروعك</h2></div>
+          <p>كل باقة تشمل مدير حساب وتقارير دورية واجتماع متابعة شهري.</p>
+        </div>
+
+        <div class="pricing">
+          <article class="price-card reveal">
+            <h3>Starter</h3>
+            <p class="price">$890 <small>/ شهريًا</small></p>
+            <ul class="list">
+              <li>إدارة منصة إعلانية واحدة</li><li>8 تصاميم إعلانية</li><li>كتابة 12 نسخة إعلانية</li><li>تقرير أداء أسبوعي</li><li>دعم عبر الواتساب</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline" style="width:100%">ابدأ الآن</a>
+          </article>
+
+          <article class="price-card pop reveal">
+            <span class="badge">الأكثر طلبًا</span>
+            <h3>Growth</h3>
+            <p class="price">$1,790 <small>/ شهريًا</small></p>
+            <ul class="list">
+              <li>إدارة منصتين إعلانيتين</li><li>20 تصميم + 8 فيديوهات UGC</li><li>SEO أساسي + تحسين صفحة هبوط</li><li>A/B Testing أسبوعي</li><li>اجتماع استراتيجي مرتين شهريًا</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary" style="width:100%">احجز مكالمة</a>
+          </article>
+
+          <article class="price-card reveal">
+            <h3>Scale</h3>
+            <p class="price">$3,490 <small>/ شهريًا</small></p>
+            <ul class="list">
+              <li>فريق تسويق متكامل مخصص</li><li>إدارة كاملة للفَنل التسويقي</li><li>إعلانات + SEO + Email + CRO</li><li>لوحة تحكم لحظية</li><li>مدير نمو مخصص</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline" style="width:100%">تواصل معنا</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div><span class="pill">FAQ</span><h2>أسئلة شائعة</h2></div>
+          <p>إجابات مختصرة عن أكثر ما يسأل عنه العملاء قبل البدء.</p>
+        </div>
+
+        <div class="faq">
+          <article class="faq-item reveal"><button class="faq-q">كم يحتاج المشروع حتى تظهر النتائج؟<span>＋</span></button><div class="faq-a">عادةً تبدأ مؤشرات التحسن خلال أول 2-4 أسابيع، والنتائج المستقرة تحتاج من 8 إلى 12 أسبوع بحسب السوق والمنافسة.</div></article>
+          <article class="faq-item reveal"><button class="faq-q">هل الميزانية الإعلانية تشمل رسومكم؟<span>＋</span></button><div class="faq-a">لا، الميزانية الإعلانية منفصلة وتُدفع مباشرة للمنصات، ورسومنا تكون مقابل الإدارة والتنفيذ والتحسين.</div></article>
+          <article class="faq-item reveal"><button class="faq-q">هل أقدر أبدأ بخطة صغيرة ثم أتوسع؟<span>＋</span></button><div class="faq-a">نعم، هذا خيار ممتاز. نبدأ بخطة محكمة لاختبار السوق ثم نتوسع تدريجيًا بناءً على البيانات.</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact">
+        <article class="contact-card reveal">
+          <span class="pill">تواصل معنا</span>
+          <h2 style="margin:.8rem 0 0.5rem">لنبدأ رحلة النمو اليوم</h2>
+          <p style="color:var(--muted)">ارسل لنا تفاصيل مشروعك، وسنرجع لك خلال 24 ساعة بخطة مبدئية واضحة وأهداف قابلة للقياس.</p>
+          <div class="contact-list">
+            <div><strong>📞 الهاتف:</strong> +966 5X XXX XXXX</div>
+            <div><strong>📧 البريد:</strong> hello@qimmat-marketing.com</div>
+            <div><strong>📍 الموقع:</strong> الرياض، المملكة العربية السعودية</div>
+            <div><strong>🕒 الدوام:</strong> الأحد - الخميس (9 ص - 6 م)</div>
+          </div>
+        </article>
+
+        <article class="contact-card reveal">
+          <form id="leadForm">
+            <div class="field"><label for="name">الاسم الكامل</label><input id="name" name="name" type="text" placeholder="مثال: أحمد العبدالله" required /></div>
+            <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" placeholder="example@email.com" required /></div>
+            <div class="field"><label for="service">الخدمة المطلوبة</label><select id="service" name="service" required><option value="">اختر خدمة</option><option>إدارة إعلانات</option><option>SEO</option><option>صناعة محتوى</option><option>تصميم صفحة هبوط</option><option>خطة نمو متكاملة</option></select></div>
+            <div class="field"><label for="message">نبذة عن مشروعك</label><textarea id="message" name="message" placeholder="اكتب هدفك التسويقي الرئيسي..." required></textarea></div>
+            <button class="btn btn-primary" type="submit">إرسال الطلب</button>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div>© <span id="year"></span> قمة التسويق. جميع الحقوق محفوظة.</div>
+      <div class="social"><a href="#" aria-label="Instagram">◉</a><a href="#" aria-label="X">𝕏</a><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="YouTube">▶</a></div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="العودة للأعلى">↑</button>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const mobileToggle = document.getElementById('mobileToggle');
+    const menu = document.getElementById('menu');
+    mobileToggle?.addEventListener('click', () => menu.classList.toggle('open'));
+
+    const themeToggle = document.getElementById('themeToggle');
+    const storedTheme = localStorage.getItem('theme');
+    if(storedTheme === 'light'){document.body.classList.add('light');themeToggle.textContent = '🌙';}
+    themeToggle?.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      const isLight = document.body.classList.contains('light');
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      themeToggle.textContent = isLight ? '🌙' : '☀️';
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');io.unobserve(entry.target);}});
+    }, {threshold:.14});
+    reveals.forEach(el=>io.observe(el));
+
+    const counters = document.querySelectorAll('[data-counter]');
+    const counterObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = +el.dataset.counter;
+        let current = 0;
+        const step = Math.ceil(target / 60);
+        const timer = setInterval(()=>{
+          current += step;
+          if(current >= target){current = target;clearInterval(timer);} 
+          el.textContent = current;
+        }, 20);
+        counterObserver.unobserve(el);
+      });
+    }, {threshold:.5});
+    counters.forEach(c=>counterObserver.observe(c));
+
+    const filterBtns = document.querySelectorAll('.tag');
+    const works = document.querySelectorAll('.work');
+    filterBtns.forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        filterBtns.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        works.forEach(work=>{work.style.display = (filter === 'all' || work.dataset.cat === filter) ? 'block' : 'none';});
+      });
+    });
+
+    document.querySelectorAll('.faq-item').forEach(item=>{item.querySelector('.faq-q').addEventListener('click', ()=> item.classList.toggle('open'));});
+
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', ()=>{window.scrollY > 500 ? toTop.classList.add('show') : toTop.classList.remove('show');});
+    toTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+    const form = document.getElementById('leadForm');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = data.get('name');
+      alert(`شكراً ${name} 🙌 تم استلام طلبك وسنتواصل معك قريباً.`);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
